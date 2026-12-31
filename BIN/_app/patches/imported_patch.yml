@@ -43,8 +43,10 @@ PPU-11c753d6e0dd75f571e961e4f9f6c6500b57e74a:
       # Enable extra content
       - [ be32, 0x001d79d0, 0x38600000 ] # li r3, 0
       # Set Current Fuel In Memory
-      - [ be32, 0x000b8fa8, 0x38a00003 ] # li  r5, curr_fuel_number
+      - [ be32, 0x000b8fa8, 0x38a00006 ] # li  r5, curr_fuel_number
       - [ be32, 0x000b8fac, 0x90a3000c ] # stw r5, 0xc(r3)
       # Set Max Fuel In Memory
-      - [ be32, 0x000b8e5c, 0x38800003 ] # li  r4, max_fuel_number
+      - [ be32, 0x000b8e5c, 0x38800006 ] # li  r4, max_fuel_number
       - [ be32, 0x000b8e60, 0x9083004c ] # stw r4, 0x4c(r3)
+      # Skip "supplied fuel increase has ended" dialogue
+      - [ be32, 0x0014f2e4, 0x4bffff14 ] # b LAB_0014f1f8
